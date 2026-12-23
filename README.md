@@ -274,6 +274,16 @@ npm run schema:gen     # after any change to src/schema/types.ts
 npm run build
 ```
 
+`npm test` reads the Flow-producer fixtures as saved files, so it cannot see a probe or gate change that moves what they measured.
+After such a change, re-measure them from full local clones of [swe-prep](https://github.com/KyleNaluan/swe-prep) and [data-science-agent](https://github.com/KyleNaluan/data-science-agent):
+
+```
+npm run fixtures:check -- --swe-prep ../swe-prep --data-science-agent ../data-science-agent
+```
+
+It reads each clone at the commit its fixture is pinned to, whatever is checked out, and needs no network, credentials or model.
+It exits 1 with a diff named by field when the code no longer produces a saved fixture, exits 2 when a clone could not be checked, and never writes the fixtures.
+
 ## Why the tracker matters here
 
 repo-atlas is planned and built under the same decision-record discipline it mines: every architecture and scope question is a ticket, closed with a resolution comment recording the decision, the why, and the rejected alternatives.

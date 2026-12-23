@@ -42,6 +42,7 @@
     "test:watch": "vitest",
     "schema:gen": "tsx scripts/gen-schema.ts",
     "schema:check": "tsx scripts/gen-schema.ts --check",
+    "fixtures:check": "tsx scripts/check-flow-fixtures.ts",
     "atlas": "tsx src/cli.ts"
   },
   "devDependencies": {
